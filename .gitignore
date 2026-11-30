@@ -1,0 +1,14 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+datasets/
+samples/
+checkpoints/
+animations/
+archive/
+__pycache__/
+*.npz
+*.zst
+*.pt
+.ipynb_checkpoints/
+.vscode/
