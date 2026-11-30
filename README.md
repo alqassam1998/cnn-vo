@@ -58,7 +58,7 @@ An earlier run used the time-based split (test set = last 30% of each sequence) 
 - **Rotation is predicted much better than translation**, with both splits and also for the velocity targets (`make_samples_vel.py`). A likely reason is that rotation needs fewer points of reference: the image motion caused by a rotation does not depend on scene depth, while that caused by a translation does, and a single camera cannot observe depth directly.
 - **The time-based split does not represent the whole sequence.** Motion in these sequences gets faster over time, so the last 30% contains faster motion than most of the training set (see the ground-truth plots). This explains most of the gap between training MSE (0.30) and test MSE (0.91) with that split. The random split removes the gap.
 - **Errors are largest along the main motion of a sequence.** Per-sequence results (time-based split) show a higher rotational MAE in the `rotation` sequences and a higher translational MAE in the `translation` and `6dof` sequences. Along an axis that barely moves, R² can be negative even when the absolute error is small (for example dx–dz in the `rotation` sequences and rz in the `translation` sequences), because there is little variance to explain.
-- - **Network accuracy heavily depends on the object**, particularly the linear displacement that probably needs various depths as reference to predict accurately.
+- **Network accuracy heavily depends on the object**, particularly the linear displacement that probably needs various depths as reference to predict accurately.
 
 ### Next steps
 
